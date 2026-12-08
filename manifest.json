@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Liquid Glass Visualizer",
+  "version": "1.0.0",
+  "description": "High-resolution 200-bar audio spectrum visualizer with real-time Liquid Glass refraction and prismatic chromatic aberration for YouTube.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Liquid Glass Visualizer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
